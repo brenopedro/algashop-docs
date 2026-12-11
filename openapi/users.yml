@@ -43,7 +43,7 @@ paths:
       description: Disables and anonymize the authenticated user.
         Only for customer type users.
       responses:
-        204:
+        "204":
           description: OK
   /api/v1/users/me/password-change:
     post:
@@ -61,13 +61,17 @@ paths:
       parameters:
         - schema:
             type: string
-            example: victoria.garcia@algashop.com
+            examples: [
+              victoria.garcia@algashop.com
+            ]
           in: query
           name: email
           required: false
         - schema:
             type: string
-            example: ADMIN
+            examples: [
+              ADMIN
+            ]
           in: query
           name: type
           required: false
@@ -163,9 +167,9 @@ paths:
           required: true
           example: "252bee3f-51cf-4665-b07f-bdcf4c551aa4"
       responses:
-        204:
+        "204":
           description: OK
-        404:
+        "404":
           $ref: "#/components/responses/NotFound"
 
 components:
@@ -202,21 +206,21 @@ components:
         type: number
         format: int32
         minimum: 1
-        example: 10
+        examples: [10]
       name: size
       description: Page size
       in: query
     sort:
       schema:
         type: string
-        example: "name"
+        examples: ["name"]
       name: sort
       description: Order by property
       in: query
     direction:
       schema:
         type: string
-        example: "desc"
+        examples: ["desc"]
       name: direction
       description: Direction
       in: query
@@ -235,19 +239,19 @@ components:
       properties:
         status:
           type: integer
-          example: 400
+          examples: [400]
         type:
           type: string
-          example: "/errors/invalid-data"
+          examples: ["/errors/invalid-data"]
         title:
           type: string
-          example: Invalid fields
+          examples: [Invalid fields]
         instance:
           type: string
-          example: "/api/v1/customers"
+          examples: ["/api/v1/customers"]
         detail:
           type: string
-          example: One or more fields are invalid
+          examples: [One or more fields are invalid]
         fields:
           type: object
           description: Fields that caused the error
@@ -263,19 +267,19 @@ components:
         number:
           type: integer
           format: int32
-          example: 2
+          examples: [2]
         size:
           type: number
           format: int32
-          example: 9
+          examples: [9]
         totalPages:
           type: integer
           format: int32
-          example: 15
+          examples: [15]
         totalElements:
           type: number
           format: int32
-          example: 442
+          examples: [442]
     UserInput:
       required:
         - name
@@ -284,10 +288,10 @@ components:
       properties:
         name:
           type: string
-          example: "Victoria Garcia"
+          examples: ["Victoria Garcia"]
         email:
           type: string
-          example: "victoria.garcia@algashop.com"
+          examples: ["victoria.garcia@algashop.com"]
         type:
           type: string
     UserUpdateInput:
@@ -298,10 +302,10 @@ components:
       properties:
         name:
           type: string
-          example: "Victoria Garcia"
+          examples: ["Victoria Garcia"]
         enabled:
           type: boolean
-          example: true
+          examples: [true]
         type:
           type: string
     MyUserUpdateInput:
@@ -310,7 +314,7 @@ components:
       properties:
         name:
           type: string
-          example: "Victoria Garcia"
+          examples: ["Victoria Garcia"]
     User:
       required:
         - id
@@ -321,16 +325,16 @@ components:
       properties:
         id:
           type: string
-          example: "380d7e70-7942-4b8d-a0e9-b93d79aa6745"
+          examples: ["380d7e70-7942-4b8d-a0e9-b93d79aa6745"]
         name:
           type: string
-          example: "Victoria Garcia"
+          examples: ["Victoria Garcia"]
         email:
           type: string
-          example: "victoria.garcia@algashop.com"
+          examples: ["victoria.garcia@algashop.com"]
         enabled:
           type: boolean
-          example: true
+          examples: [true]
         type:
           type: string
-          example: 'MANAGER'
+          examples: ['MANAGER']

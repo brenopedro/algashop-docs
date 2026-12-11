@@ -1,4 +1,4 @@
-openapi: 3.0.4
+openapi: 3.1.0
 
 info:
   title: AlgaShop - Billing API
@@ -195,21 +195,21 @@ components:
         type: number
         format: int32
         minimum: 1
-        example: 10
+        examples: [10]
       name: size
       description: Page size
       in: query
     sort:
       schema:
         type: string
-        example: "name"
+        examples: ["name"]
       name: sort
       description: Order by property
       in: query
     direction:
       schema:
         type: string
-        example: "desc"
+        examples: ["desc"]
       name: direction
       description: Direction
       in: query
@@ -228,19 +228,19 @@ components:
       properties:
         status:
           type: integer
-          example: 400
+          examples: [400]
         type:
           type: string
-          example: "/errors/invalid-data"
+          examples: ["/errors/invalid-data"]
         title:
           type: string
-          example: Invalid fields
+          examples: [Invalid fields]
         instance:
           type: string
-          example: "/api/v1/customers"
+          examples: ["/api/v1/customers"]
         detail:
           type: string
-          example: One or more fields are invalid
+          examples: [One or more fields are invalid]
         fields:
           type: object
           description: Fields that caused the error
@@ -260,38 +260,35 @@ components:
         id:
           type: string
           format: uuid
-          example: "28fcd9fb-4ce7-44d6-9583-14d8b3dc5aff"
+          examples: ["28fcd9fb-4ce7-44d6-9583-14d8b3dc5aff"]
         orderId:
           type: string
-          example: "01226N0640J7Q"
+          examples: ["01226N0640J7Q"]
         customerId:
           type: string
           format: uuid
-          example: "6e148bd5-47f6-4022-b9da-07cfaa294f7a"
+          examples: ["6e148bd5-47f6-4022-b9da-07cfaa294f7a"]
         issuedAt:
           type: string
           format: date-time
-          example: "2025-09-11T10:00:00Z"
+          examples: ["2025-09-11T10:00:00Z"]
         paidAt:
           type: string
           format: date-time
-          nullable: true
         canceledAt:
           type: string
           format: date-time
-          nullable: true
         expiresAt:
           type: string
           format: date-time
-          example: "2025-09-14T10:00:00Z"
+          examples: ["2025-09-14T10:00:00Z"]
         totalAmount:
           type: number
           format: decimal
-          example: 199.90
+          examples: [199.90]
         cancelReason:
           type: string
-          nullable: true
-          example: "Payment refunded"
+          examples: ["Payment refunded"]
         status:
           $ref: "#/components/schemas/InvoiceStatus"
         paymentSettings:
@@ -311,14 +308,14 @@ components:
       properties:
         number:
           type: integer
-          example: 1
+          examples: [1]
         name:
           type: string
-          example: "Notebook H11 - x2"
+          examples: ["Notebook H11 - x2"]
         amount:
           type: number
           format: decimal
-          example: 4100.90
+          examples: [4100.90]
     PaymentSettings:
       type: object
       required:
@@ -328,16 +325,14 @@ components:
         id:
           type: string
           format: uuid
-          example: "38fcd9fb-4ce7-44d6-9583-14d8b3dc5aff"
+          examples: ["38fcd9fb-4ce7-44d6-9583-14d8b3dc5aff"]
         creditCardId:
           type: string
           format: uuid
-          nullable: true
-          example: "18fcd9fb-4ce7-44d6-9583-14d8b3dc5aff"
+          examples: ["18fcd9fb-4ce7-44d6-9583-14d8b3dc5aff"]
         gatewayCode:
           type: string
-          nullable: true
-          example: "GW-328982"
+          examples: ["GW-328982"]
         method:
           $ref: "#/components/schemas/PaymentMethod"
     Payer:
@@ -351,17 +346,17 @@ components:
       properties:
         fullName:
           type: string
-          example: "John Doe"
+          examples: ["John Doe"]
         document:
           type: string
-          example: "255-08-0578"
+          examples: ["255-08-0578"]
         phone:
           type: string
-          example: "5511912341234"
+          examples: ["5511912341234"]
         email:
           type: string
           format: email
-          example: "john.doe@email.com"
+          examples: ["john.doe@email.com"]
         address:
           $ref: "#/components/schemas/Address"
     Address:
@@ -376,25 +371,25 @@ components:
       properties:
         street:
           type: string
-          example: "Bourbon Street"
+          examples: ["Bourbon Street"]
         number:
           type: string
-          example: "1200"
+          examples: ["1200"]
         complement:
           type: string
-          example: "Apt. 901"
+          examples: ["Apt. 901"]
         neighborhood:
           type: string
-          example: "North Ville"
+          examples: ["North Ville"]
         city:
           type: string
-          example: "Yostfort"
+          examples: ["Yostfort"]
         state:
           type: string
-          example: "South Carolina"
+          examples: ["South Carolina"]
         zipCode:
           type: string
-          example: "70283"
+          examples: ["70283"]
     InvoiceInput:
       type: object
       required:
@@ -406,7 +401,7 @@ components:
         customerId:
           type: string
           format: uuid
-          example: "6e148bd5-47f6-4022-b9da-07cfaa294f7a"
+          examples: ["6e148bd5-47f6-4022-b9da-07cfaa294f7a"]
         paymentSettings:
           $ref: "#/components/schemas/PaymentSettingsInput"
         payer:
@@ -423,11 +418,11 @@ components:
       properties:
         name:
           type: string
-          example: "Notebook H11 - x2"
+          examples: ["Notebook H11 - x2"]
         amount:
           type: number
           format: decimal
-          example: 4100.90
+          examples: [4100.90]
     PaymentSettingsInput:
       type: object
       required:
@@ -436,26 +431,25 @@ components:
         creditCardId:
           type: string
           format: uuid
-          nullable: true
-          example: "18fcd9fb-4ce7-44d6-9583-14d8b3dc5aff"
+          examples: ["18fcd9fb-4ce7-44d6-9583-14d8b3dc5aff"]
         method:
           $ref: "#/components/schemas/PaymentMethod"
     InvoiceStatus:
       type: string
-      example: "UNPAID"
+      examples: ["UNPAID"]
       enum:
         - "PAID"
         - "UNPAID"
         - "CANCELED"
     PaymentMethod:
       type: string
-      example: "CREDIT_CARD"
+      examples: ["CREDIT_CARD"]
       enum:
         - "GATEWAY_BALANCE"
         - "CREDIT_CARD"
     PaymentStatus:
       type: string
-      example: "PENDING"
+      examples: ["PENDING"]
       enum:
         - "PENDING"
         - "PROCESSING"
@@ -472,23 +466,23 @@ components:
       properties:
         id:
           type: string
-          example: "28fcd9fb-4ce7-44d6-9583-14d8b3dc5aff"
+          examples: ["28fcd9fb-4ce7-44d6-9583-14d8b3dc5aff"]
         createdAt:
           type: string
           format: date-time
-          example: "2025-09-11T10:00:00Z"
+          examples: ["2025-09-11T10:00:00Z"]
         lastNumbers:
           type: string
-          example: "0069"
+          examples: ["0069"]
         expMonth:
           type: string
-          example: 1
+          examples: [1]
         expYear:
           type: string
-          example: 2023
+          examples: [2023]
         brand:
           type: string
-          example: "Master"
+          examples: ["Master"]
     TokenizedCreditCardInput:
       type: object
       required:
@@ -496,4 +490,4 @@ components:
       properties:
         tokenizedCard:
           type: string
-          example: "14d8b3dc5aff"
+          examples: ["14d8b3dc5aff"]

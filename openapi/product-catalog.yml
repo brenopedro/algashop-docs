@@ -198,6 +198,13 @@ paths:
     post:
       tags:
         - Products
+      parameters:
+        - schema:
+            type: string
+          name: productId
+          in: path
+          required: true
+          example: "fcc2897f-70a8-4c87-a4d0-26a4e0bb36dc"
       requestBody:
         content:
           application/json:
@@ -212,6 +219,13 @@ paths:
     post:
       tags:
         - Products
+      parameters:
+        - schema:
+            type: string
+          name: productId
+          in: path
+          required: true
+          example: "fcc2897f-70a8-4c87-a4d0-26a4e0bb36dc"
       requestBody:
         content:
           application/json:
